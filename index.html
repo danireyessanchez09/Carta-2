@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7c6d9">
+  <title>Para mi nubisita 💗</title>
+  <style>
+    :root { --pink:#f4a9c6; --deep:#a83e70; --cream:#fff8fb; --ink:#65364d; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink);
+      background:linear-gradient(160deg,#fff7fb,#fce1ed 55%,#fff8fb);
+      min-height:100vh; overflow-x:hidden;
+    }
+    .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .petal { position:absolute; top:-30px; color:#e88db2; opacity:.55; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+    main { position:relative; z-index:1; width:min(920px,92%); margin:auto; padding:30px 0 55px; }
+    header { text-align:center; padding:46px 16px 30px; }
+    .eyebrow { letter-spacing:3px; text-transform:uppercase; font:12px Arial,sans-serif; color:#b85c83; }
+    h1 { font-size:clamp(38px,8vw,68px); margin:14px 0 8px; color:#b64f7d; font-weight:normal; }
+    .subtitle { font-size:19px; line-height:1.6; margin:0 auto; max-width:570px; }
+    .heart { font-size:30px; margin-top:18px; }
+    section {
+      background:rgba(255,255,255,.82); border:1px solid #f4c7d9; border-radius:24px;
+      padding:25px; margin:18px 0; box-shadow:0 12px 35px rgba(168,62,112,.08);
+    }
+    h2 { color:#b64f7d; font-size:28px; font-weight:normal; text-align:center; margin:0 0 18px; }
+    .letter { font-size:18px; line-height:1.85; white-space:pre-line; }
+    .sign { text-align:right; color:#b64f7d; font-style:italic; font-size:20px; margin-top:18px; }
+    .photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .photos img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:16px; background:#f9dce8; }
+    .hint { font:13px Arial,sans-serif; color:#98657b; text-align:center; margin:12px 0 0; }
+    .counter { text-align:center; padding:12px 0 4px; }
+    .days { font-size:clamp(42px,10vw,64px); color:#b64f7d; }
+    .counter p { font-size:17px; }
+    audio { width:100%; margin-top:8px; }
+    footer { text-align:center; color:#a45b7d; padding:24px 8px; font-size:16px; }
+    .tiny { font-size:23px; letter-spacing:8px; }
+    @media(max-width:520px) { section { padding:20px 17px; } .photos { gap:8px; } }
+  </style>
+</head>
+<body>
+  <div class="petals" aria-hidden="true" id="petals"></div>
+  <main>
+    <header>
+      <div class="eyebrow">Un pequeño rincón hecho para ti</div>
+      <h1>Ivette 💗</h1>
+      <p class="subtitle">Para mi nubisita: porque quería regalarte algo que pudieras visitar cada vez que quieras recordar cuánto te quiero.</p>
+      <div class="heart">♡ 🌷 ♡</div>
+    </header>
+
+    <section>
+      <h2>Una cartita para ti 💌</h2>
+      <div class="letter">Mi nubisita:
+
+Quería hacerte algo diferente, un pequeño espacio en internet que fuera solamente tuyo. Aunque a veces la distancia no nos deje estar cerca, quiero que recuerdes que eres alguien muy especial para mí.
+
+Me gusta tenerte en mi vida, compartir momentos contigo y encontrar motivos para sonreír gracias a ti. No necesito una fecha especial para decirte lo mucho que te quiero.
+
+Ojalá esta página te saque una sonrisa cada vez que la abras. 💗
+
+      </div>
+      <div class="sign">Con mucho cariño, para ti. ♡</div>
+    </section>
+
+    <section>
+      <h2>Nuestros recuerdos 📷</h2>
+      <div class="photos">
+        <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+        <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+      </div>
+      <p class="hint">Reemplaza foto1.jpg y foto2.jpg por sus fotos favoritas, conservando esos nombres.</p>
+    </section>
+
+    <section>
+      <h2>Una canción para ti 🎶</h2>
+      <p class="subtitle" style="text-align:center">Esta canción es parte de este pequeño regalo.</p>
+      <audio controls preload="none">
+        <source src="musica.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+      <p class="hint">Añade un archivo de audio llamado musica.mp3 junto a esta página. La música empieza cuando ella pulse reproducir.</p>
+    </section>
+
+    <section class="counter">
+      <h2>Desde que comenzó lo nuestro ⏳</h2>
+      <div class="days" id="days">💗</div>
+      <p id="counterText">Cambia la fecha de inicio en el archivo para activar el contador.</p>
+    </section>
+
+    <footer>
+      Hecho con cariño para mi nubisita.<br>
+      <div class="tiny">♡ 🌸 ♡ 🌷 ♡</div>
+    </footer>
+  </main>
+  <script>
+    // IMPORTANTE: cambia la fecha por la fecha en que comenzaron.
+    // Formato: "AAAA-MM-DD", por ejemplo "2026-05-14".
+    const fechaInicio = "2025-03-18";
+    const daysEl = document.getElementById("days");
+    const textEl = document.getElementById("counterText");
+    function updateCounter() {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaInicio)) return;
+      const start = new Date(fechaInicio + "T00:00:00");
+      if (Number.isNaN(start.getTime()) || start > new Date()) {
+        textEl.textContent = "Pronto podremos contar nuestros días. 💗";
+        return;
+      }
+      const days = Math.floor((new Date() - start) / 86400000);
+      daysEl.textContent = days;
+      textEl.textContent = days === 1 ? "día compartiendo esta historia." : "días compartiendo esta historia.";
+    }
+    updateCounter();
+    const petals = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.textContent = ["♥","♡","✿"][i % 3];
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.animationDuration = (9 + Math.random() * 12) + "s";
+      p.style.animationDelay = (-Math.random() * 18) + "s";
+      p.style.fontSize = (14 + Math.random() * 14) + "px";
+      petals.appendChild(p);
+    }
+  </script>
+</body>
+</html>
