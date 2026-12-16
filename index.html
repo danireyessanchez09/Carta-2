@@ -9,566 +9,165 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
- --pink:#f8d5e8;
- --deep:#a94d82;
- --gold:#dfb65e;
- --paper:#fffaf7;
- --text:#75435e;
-}
-
+:root{--pink:#f8d5e8;--deep:#a94d82;--paper:#fffaf7;--text:#75435e}
 html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--text);background:#fff0f7;overflow-x:hidden}
 
-body{
- font-family:Georgia,'Times New Roman',serif;
- color:var(--text);
- background:#fff0f7;
- overflow-x:hidden;
-}
-
-/* INTRO Y SOBRE */
-
+/* SOBRE DE APERTURA */
 .intro{
- min-height:100vh;
- min-height:100svh;
- position:relative;
- overflow:hidden;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- padding:25px 15px;
- text-align:center;
- background:
- radial-gradient(ellipse at 20% 20%,#fff,transparent 35%),
+ min-height:100vh;min-height:100svh;position:relative;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ padding:25px 15px;text-align:center;
+ background:radial-gradient(ellipse at 20% 20%,#fff,transparent 35%),
  radial-gradient(ellipse at 80% 70%,#f5b6dc,transparent 40%),
  linear-gradient(135deg,#ffeefa,#f7c8e3,#eec4f4);
- transition:opacity 1s ease,transform 1s ease;
+ transition:opacity 1s ease,transform 1s ease
 }
-
-.intro h1{
- font-size:clamp(29px,7vw,43px);
- color:#a94d82;
- text-shadow:0 0 18px white,0 3px 12px #d88bb8;
- margin-bottom:12px;
-}
-
+.intro h1{font-size:clamp(29px,7vw,43px);color:#a94d82;text-shadow:0 0 18px white;margin-bottom:12px}
 .intro>p{margin-bottom:35px;font-size:17px}
-
-.envelope-wrap{
- width:min(340px,88vw);
- height:230px;
- perspective:1200px;
- margin:10px 0 35px;
-}
-
-.envelope{
- width:100%;
- height:100%;
- position:relative;
- transform-style:preserve-3d;
- filter:drop-shadow(0 22px 22px #9c477344);
-}
-
-.env-back{
- position:absolute;
- inset:0;
- border-radius:9px;
- background:linear-gradient(145deg,#f9d9eb,#d98db8);
- z-index:1;
-}
-
-.letter-peek{
- position:absolute;
- width:88%;
- height:88%;
- left:6%;
- bottom:5%;
- background:linear-gradient(145deg,#fffefa,#fff0f6);
- z-index:2;
- transition:transform 1.2s ease;
- border-radius:5px;
-}
-
-.letter-peek::before{
- content:"Para ti, con mucho cariño ♡";
- display:block;
- padding-top:35px;
- color:#c17ba0;
-}
-
-.env-front{
- position:absolute;
- inset:0;
- z-index:4;
- border-radius:8px;
- background:linear-gradient(145deg,#f9d2e5,#e69fc5);
- clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
-}
-
-.env-flap{
- position:absolute;
- inset:0;
- z-index:6;
- background:linear-gradient(145deg,#fff0f8,#e9a6c9);
- clip-path:polygon(0 0,100% 0,50% 61%);
- transform-origin:top center;
- transition:transform 1.2s ease;
-}
-
-.seal{
- position:absolute;
- width:59px;
- height:59px;
- left:calc(50% - 29px);
- top:51%;
- z-index:8;
- display:flex;
- align-items:center;
- justify-content:center;
- border-radius:50%;
- color:#fff9df;
- font-size:29px;
- background:radial-gradient(circle at 30% 25%,#fff1b5,#d9aa50 65%,#986c32);
- border:2px solid #f9e1a3;
- box-shadow:0 0 20px #ffe6a7;
- transition:.5s;
-}
-
+.envelope-wrap{width:min(340px,88vw);height:230px;perspective:1200px;margin:10px 0 35px}
+.envelope{width:100%;height:100%;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 22px 22px #9c477344)}
+.env-back{position:absolute;inset:0;border-radius:9px;background:linear-gradient(145deg,#f9d9eb,#d98db8);z-index:1}
+.letter-peek{position:absolute;width:88%;height:88%;left:6%;bottom:5%;background:linear-gradient(145deg,#fffefa,#fff0f6);z-index:2;transition:transform 1.2s ease;border-radius:5px}
+.letter-peek:before{content:"Para ti, con mucho cariño ♡";display:block;padding-top:35px;color:#c17ba0}
+.env-front{position:absolute;inset:0;z-index:4;border-radius:8px;background:linear-gradient(145deg,#f9d2e5,#e69fc5);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;inset:0;z-index:6;background:linear-gradient(145deg,#fff0f8,#e9a6c9);clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top center;transition:transform 1.2s ease}
+.seal{position:absolute;width:59px;height:59px;left:calc(50% - 29px);top:51%;z-index:8;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff9df;font-size:29px;background:radial-gradient(circle at 30% 25%,#fff1b5,#d9aa50 65%,#986c32);border:2px solid #f9e1a3;box-shadow:0 0 20px #ffe6a7;transition:.5s}
 .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .seal{opacity:0;transform:scale(1.8)}
 .envelope.open .letter-peek{transform:translateY(-115px)}
-
-.open-btn{
- border:1px solid #f7d6e7;
- border-radius:35px;
- padding:16px 30px;
- color:white;
- font-size:17px;
- background:linear-gradient(135deg,#ce70a7,#984879);
- box-shadow:0 0 20px #d98ab7aa;
- cursor:pointer;
-}
-
+.open-btn{border:1px solid #f7d6e7;border-radius:35px;padding:16px 30px;color:white;font-size:17px;background:linear-gradient(135deg,#ce70a7,#984879);box-shadow:0 0 20px #d98ab7aa;cursor:pointer}
+.open-btn:disabled{opacity:.7}
 .intro.hide{opacity:0;transform:scale(1.08);pointer-events:none}
 
 /* FONDO Y PARTÍCULAS */
-
-.particle{
- position:fixed;
- bottom:-30px;
- z-index:10;
- pointer-events:none;
- animation:floatParticle linear forwards;
- text-shadow:0 0 12px white;
-}
-
-@keyframes floatParticle{
- 0%{transform:translateY(0) rotate(0);opacity:0}
- 15%{opacity:.9}
- 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-
-.sparkle{
- position:absolute;
- width:6px;height:6px;
- border-radius:50%;
- background:white;
- box-shadow:0 0 12px 4px white;
- animation:twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle{
- from{opacity:.2;transform:scale(.5)}
- to{opacity:1;transform:scale(1.5)}
-}
+.particle{position:fixed;bottom:-30px;z-index:10;pointer-events:none;animation:floatParticle linear forwards;text-shadow:0 0 12px white}
+@keyframes floatParticle{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes appear{to{opacity:1}}
+@keyframes twinkle{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
 
 /* CONTENIDO */
-
-.main-content{
- display:none;
- opacity:0;
- padding:28px 15px 65px;
- background:
- radial-gradient(circle at 10% 10%,white,transparent 30%),
- linear-gradient(180deg,#fff0f7,#fce4f0 55%,#fff5fa);
-}
-
+.main-content{display:none;opacity:0;padding:28px 15px 65px;background:radial-gradient(circle at 10% 10%,white,transparent 30%),linear-gradient(180deg,#fff0f7,#fce4f0 55%,#fff5fa)}
 .main-content.show{display:block;animation:appear 1.2s forwards}
-@keyframes appear{to{opacity:1}}
-
 .container{width:min(750px,100%);margin:auto;text-align:center}
-
-h2{
- color:#b14f83;
- font-size:29px;
- margin:18px 0 23px;
- text-shadow:0 2px 10px white;
-}
-
-.section{
- margin:55px auto;
- scroll-margin-top:25px;
-}
-
-.section-intro{
- max-width:540px;
- margin:0 auto 25px;
- line-height:1.8;
- color:#93617b;
- padding:0 8px;
-}
-
-.divider{
- width:90px;
- height:2px;
- background:linear-gradient(90deg,transparent,#d9a4c2,transparent);
- margin:40px auto;
-}
-
-/* ANIMACIONES AL DESPLAZARSE */
-
-.reveal{
- opacity:0;
- transform:translateY(30px);
- transition:opacity .9s ease,transform .9s ease;
-}
-
+h2{color:#b14f83;font-size:29px;margin:18px 0 23px;text-shadow:0 2px 10px white}
+.section{margin:55px auto;scroll-margin-top:25px}
+.section-intro{max-width:540px;margin:0 auto 25px;line-height:1.8;color:#93617b;padding:0 8px}
+.divider{width:90px;height:2px;background:linear-gradient(90deg,transparent,#d9a4c2,transparent);margin:40px auto}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
 /* CARTA */
-
-.letter{
- position:relative;
- background:linear-gradient(145deg,#fffefa,#fff7fa);
- border:1px solid #f1d4e3;
- border-radius:20px;
- padding:28px 22px;
- text-align:left;
- line-height:1.95;
- font-size:17px;
- box-shadow:0 12px 35px #b65b821c;
-}
-
+.letter{position:relative;background:linear-gradient(145deg,#fffefa,#fff7fa);border:1px solid #f1d4e3;border-radius:20px;padding:28px 22px;text-align:left;line-height:1.95;font-size:17px;box-shadow:0 12px 35px #b65b821c}
 .letter p{margin-bottom:20px}
-
-.signature{
- text-align:right;
- color:#b14f83;
- font-style:italic;
- margin-top:25px;
-}
+.signature{text-align:right;color:#b14f83;font-style:italic;margin-top:25px}
 
 /* CONTADOR */
-
-.counter{
- margin:32px auto;
- background:linear-gradient(135deg,#f9dce9,#f3c5df);
- border:1px solid #f4d6e6;
- border-radius:19px;
- padding:23px 15px;
- max-width:450px;
- box-shadow:0 8px 25px #c66e9b22;
-}
-
-.counter strong{
- display:block;
- color:#a94476;
- font-size:30px;
- margin:9px 0;
-}
+.counter{margin:32px auto;background:linear-gradient(135deg,#f9dce9,#f3c5df);border:1px solid #f4d6e6;border-radius:19px;padding:23px 15px;max-width:450px;box-shadow:0 8px 25px #c66e9b22}
+.counter strong{display:block;color:#a94476;font-size:30px;margin:9px 0}
 
 /* GALERÍA */
-
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:19px;
- align-items:start;
-}
-
-.photo-frame{
- background:white;
- padding:10px 10px 25px;
- border-radius:4px;
- box-shadow:0 7px 19px #67334c25;
- transform:rotate(-2deg);
- transition:transform .4s;
-}
-
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;align-items:start}
+.photo-frame{background:white;padding:10px 10px 25px;border-radius:4px;box-shadow:0 7px 19px #67334c25;transform:rotate(-2deg);transition:transform .4s}
 .photo-frame:nth-child(even){transform:rotate(2deg)}
-
-.photo-frame img{
- display:block;
- width:100%;
- aspect-ratio:1/1.12;
- object-fit:cover;
- border-radius:2px;
- cursor:zoom-in;
-}
-
+.photo-frame img{display:block;width:100%;aspect-ratio:1/1.12;object-fit:cover;border-radius:2px;cursor:zoom-in}
 .photo-frame p{margin-top:12px;color:#a45d7c;font-size:14px}
-
-/* VISOR DE FOTOS */
-
-.lightbox{
- position:fixed;
- inset:0;
- background:#30172beF;
- z-index:30;
- display:none;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-
+.lightbox{position:fixed;inset:0;background:#30172bef;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
 .lightbox.active{display:flex}
-
-.lightbox img{
- max-width:100%;
- max-height:85vh;
- object-fit:contain;
- border-radius:8px;
- box-shadow:0 0 35px #fff4;
-}
-
-.close-lightbox{
- position:absolute;
- top:20px;
- right:22px;
- background:none;
- border:0;
- color:white;
- font-size:32px;
- cursor:pointer;
-}
+.lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px;box-shadow:0 0 35px #fff4}
+.close-lightbox{position:absolute;top:20px;right:22px;background:none;border:0;color:white;font-size:32px;cursor:pointer}
 
 /* CARTITAS */
-
-.letters-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px;
-}
-
-.mini-envelope{
- min-height:145px;
- padding:17px 7px;
- border:1px solid #f0c9dc;
- border-radius:12px;
- background:linear-gradient(145deg,#fff7fc,#f5d4e7);
- box-shadow:0 7px 16px #a94d8215;
- color:#a44f7b;
- cursor:pointer;
- transition:transform .3s,box-shadow .3s;
-}
-
+.letters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini-envelope{min-height:145px;padding:17px 7px;border:1px solid #f0c9dc;border-radius:12px;background:linear-gradient(145deg,#fff7fc,#f5d4e7);box-shadow:0 7px 16px #a94d8215;color:#a44f7b;cursor:pointer;transition:transform .3s}
 .mini-envelope:active{transform:scale(.95)}
-
 .mini-envelope span{display:block;font-size:32px;margin-bottom:12px}
 .mini-envelope small{font-size:13px}
-
-.message-reveal{
- display:none;
- background:#fffaf7;
- border:1px solid #f0d6e3;
- border-radius:16px;
- padding:23px;
- margin-top:18px;
- line-height:1.8;
- box-shadow:0 8px 25px #b65b8218;
- animation:appear .7s ease;
-}
-
+.message-reveal{display:none;background:#fffaf7;border:1px solid #f0d6e3;border-radius:16px;padding:23px;margin-top:18px;line-height:1.8;box-shadow:0 8px 25px #b65b8218;animation:appear .7s ease}
 .message-reveal.active{display:block}
 
-/* UNIVERSO */
-
-
-<section class="section reveal" id="universo">
-  <div class="universe">
-    <div class="universe-stars">✦　·　✧　　·　✦　　✧</div>
-    <div class="universe-moon">🌙</div>
-    <div class="universe-planet planet-one">🪐</div>
-    <div class="universe-planet planet-two">✦</div>
-
-    <div class="universe-content">
-      <span class="universe-label">UN LUGAR SOLO NUESTRO</span>
-      <h2>Nuestro pequeño universo</h2>
-      <p>
-        En un universo tan inmenso, qué bonito coincidir
-        y tener tantos momentos que guardar. ✨
-      </p>
-
-      <div class="constellation">✧ ─── ♡ ─── ✧</div>
-
-      <button class="universe-button" onclick="showUniverseMessage()">
-        Descubrir una sorpresa ✨
-      </button>
-
-      <p id="universeSurprise" class="universe-surprise" hidden>
-        Aquí escribe tu mensaje especial. 💗
-      </p>
-    </div>
-  </div>
-</section>
+/* UNIVERSO MÁGICO */
+.universe{
+ position:relative;overflow:hidden;min-height:480px;padding:38px 20px;
+ border-radius:28px;text-align:center;color:#fff4ff;
+ background:
+ radial-gradient(ellipse at 50% 110%,#a35cbd 0%,transparent 45%),
+ radial-gradient(circle at 15% 25%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 80% 35%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 65% 80%,#d9baff 1px,transparent 3px),
+ linear-gradient(160deg,#100e2d,#30204e 55%,#58366f);
+ background-size:auto,65px 65px,90px 90px,100px 100px,auto;
+ box-shadow:0 15px 40px #38204c55
+}
+.universe-stars{font-size:25px;letter-spacing:10px;animation:twinkle 3s infinite alternate}
+.universe-moon{font-size:90px;margin:12px auto;filter:drop-shadow(0 0 22px #ffe5a8);animation:moonFloat 4s ease-in-out infinite}
+.universe-planet{position:absolute;font-size:42px;opacity:.8}
+.planet-one{top:105px;right:9%;animation:moonFloat 5s infinite alternate}
+.planet-two{top:220px;left:9%;color:#ffe5a8}
+.universe-content{position:relative;z-index:2}
+.universe-label{font-size:11px;letter-spacing:4px;color:#eac9ff}
+.universe h2{color:#fff2ff;font-size:27px;margin:15px 0;text-shadow:0 0 15px #dcaaff}
+.universe p{line-height:1.9;max-width:450px;margin:15px auto}
+.constellation{margin:25px 0;color:#ffe2a8;font-size:23px}
+.universe-button{border:1px solid #e8c7ff;background:#ffffff20;color:white;padding:13px 22px;border-radius:30px;font-size:14px;margin-top:12px;box-shadow:0 0 20px #d9aaff55;cursor:pointer}
+.universe-surprise{padding:15px;margin-top:20px!important;border-radius:15px;background:#ffffff18;animation:appear .6s ease}
 
 /* FRASCO */
-
-.jar{
- display:block;
- font-size:92px;
- margin:15px auto;
- filter:drop-shadow(0 8px 10px #b86e9b33);
- animation:jarFloat 3s ease-in-out infinite;
- cursor:pointer;
- border:0;
- background:none;
-}
-
+.jar{display:block;font-size:92px;margin:15px auto;filter:drop-shadow(0 8px 10px #b86e9b33);animation:jarFloat 3s ease-in-out infinite;cursor:pointer;border:0;background:none}
 @keyframes jarFloat{50%{transform:translateY(-9px) rotate(3deg)}}
-
-.jar-message{
- background:#fffaf7;
- border-radius:16px;
- border:1px solid #f1d5e3;
- padding:22px;
- line-height:1.8;
- min-height:85px;
- box-shadow:0 7px 20px #b65b8215;
-}
+.jar-message{background:#fffaf7;border-radius:16px;border:1px solid #f1d5e3;padding:22px;line-height:1.8;min-height:85px;box-shadow:0 7px 20px #b65b8215}
 
 /* CALENDARIO */
-
-.calendar{
- background:#fffaf7;
- border:1px solid #f0d6e3;
- border-radius:18px;
- padding:22px 15px;
- box-shadow:0 8px 25px #b65b8215;
-}
-
+.calendar{background:#fffaf7;border:1px solid #f0d6e3;border-radius:18px;padding:22px 15px;box-shadow:0 8px 25px #b65b8215}
 .calendar h3{color:#a94d82;margin-bottom:18px}
-
-.calendar-grid{
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:6px;
-}
-
-.calendar-grid span{
- padding:9px 1px;
- font-size:13px;
- border-radius:8px;
-}
-
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calendar-grid span{padding:9px 1px;font-size:13px;border-radius:8px}
 .calendar-grid .day-name{font-weight:bold;color:#b36b8c}
-.calendar-grid .special{
- background:#f5c9df;
- color:#8e3c69;
- font-weight:bold;
- box-shadow:0 0 10px #e6a9cb;
-}
-
+.calendar-grid .special{background:#f5c9df;color:#8e3c69;font-weight:bold;box-shadow:0 0 10px #e6a9cb}
 .calendar-note{margin-top:18px;font-size:14px;line-height:1.8}
 
-/* JARDÍN */
-
+/* JARDÍN MÁGICO */
 .garden{
- background:linear-gradient(180deg,#f7e5f3,#e9d7eb,#d7e9dd);
- border-radius:22px;
- padding:30px 15px;
- box-shadow:0 8px 25px #9d729e20;
+ position:relative;overflow:hidden;min-height:440px;padding:35px 15px 20px;
+ text-align:center;border-radius:28px;
+ background:
+ radial-gradient(circle at 15% 20%,#ffffffaa 2px,transparent 4px),
+ radial-gradient(circle at 85% 35%,#ffffffaa 2px,transparent 4px),
+ linear-gradient(180deg,#ffe8f5,#f8d7e8 55%,#cce8d4);
+ box-shadow:0 15px 35px #b77e9d33
 }
+.garden-heading{position:relative;z-index:2}
+.garden-heading span{color:#bd76a4;letter-spacing:8px;font-size:20px}
+.garden h2{color:#a34e83;font-size:28px;margin:12px 0}
+.garden p{color:#82536e;line-height:1.8}
+.garden-sun{font-size:55px;margin:18px auto;filter:drop-shadow(0 0 15px #ffe99c)}
+.garden-flower-field{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.garden-flower-field button{border:none;background:#ffffff85;border-radius:50%;width:58px;height:58px;font-size:32px;box-shadow:0 5px 12px #a56c8c30;animation:flowerFloat 3s ease-in-out infinite alternate;cursor:pointer}
+.garden-flower-field button:nth-child(even){animation-delay:.7s}
+.garden-flower-field button:active{transform:scale(1.2)}
+.garden-message{position:relative;z-index:2;max-width:400px;margin:20px auto;padding:15px;min-height:50px;border-radius:18px;background:#ffffffa8;color:#96557e;line-height:1.7}
+.garden-butterfly{position:absolute;font-size:30px}
+.butterfly-one{top:145px;left:8%;animation:butterflyFly 5s infinite alternate}
+.butterfly-two{top:210px;right:8%;animation:butterflyFly 4s infinite alternate-reverse}
+.garden-bottom{color:#538c65;font-size:25px;letter-spacing:5px}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes flowerFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes butterflyFly{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(12px,-15px) rotate(10deg)}}
 
-.garden-flowers{
- font-size:42px;
- letter-spacing:9px;
- margin:20px 0;
- animation:sway 4s ease-in-out infinite alternate;
-}
-
-@keyframes sway{to{transform:rotate(3deg)}}
-
-.garden p{line-height:1.8}
-
-/* MÚSICA */
-
-.music{
- background:#fffaf7;
- border:1px solid #f3dce8;
- border-radius:18px;
- padding:23px 15px;
- margin:35px auto;
- box-shadow:0 8px 25px #b65b8218;
-}
-
+/* MÚSICA Y FINAL */
+.music{background:#fffaf7;border:1px solid #f3dce8;border-radius:18px;padding:23px 15px;margin:35px auto;box-shadow:0 8px 25px #b65b8218}
 .music p{margin-bottom:15px}
 audio{width:100%;max-width:420px}
-
-/* FINAL */
-
-.final-note{
- margin:40px auto 15px;
- padding:32px 18px;
- border-radius:20px;
- background:linear-gradient(135deg,#f8d6e8,#fceaf4);
- box-shadow:0 8px 25px #b65b821c;
- color:#a44f7b;
- line-height:1.9;
-}
-
-.big-heart{
- display:block;
- font-size:42px;
- margin-bottom:12px;
- animation:heartbeat 1.8s infinite;
-}
-
+.final-note{margin:40px auto 15px;padding:32px 18px;border-radius:20px;background:linear-gradient(135deg,#f8d6e8,#fceaf4);box-shadow:0 8px 25px #b65b821c;color:#a44f7b;line-height:1.9}
+.big-heart{display:block;font-size:42px;margin-bottom:12px;animation:heartbeat 1.8s infinite}
 @keyframes heartbeat{50%{transform:scale(1.15)}}
-
 .footer{margin-top:30px;color:#b36b8c;font-size:15px}
 
 /* PROGRESO Y BOTÓN ARRIBA */
-
-.progress-track{
- position:fixed;
- top:0;left:0;
- width:100%;
- height:4px;
- background:#f1d4e3;
- z-index:40;
-}
-
-.progress-bar{
- height:100%;
- width:0;
- background:linear-gradient(90deg,#d981b4,#e8c46f);
-}
-
-.top-button{
- position:fixed;
- right:17px;
- bottom:20px;
- z-index:20;
- width:45px;
- height:45px;
- border:0;
- border-radius:50%;
- background:#b85e91;
- color:white;
- font-size:22px;
- box-shadow:0 5px 15px #8f3e6b44;
- cursor:pointer;
- opacity:0;
- pointer-events:none;
- transition:opacity .3s;
-}
-
+.progress-track{position:fixed;top:0;left:0;width:100%;height:4px;background:#f1d4e3;z-index:40}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#d981b4,#e8c46f)}
+.top-button{position:fixed;right:17px;bottom:20px;z-index:20;width:45px;height:45px;border:0;border-radius:50%;background:#b85e91;color:white;font-size:22px;box-shadow:0 5px 15px #8f3e6b44;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .top-button.visible{opacity:1;pointer-events:auto}
-
-/* RESPONSIVE */
 
 @media(max-width:420px){
  .letter{padding:23px 17px;font-size:16px}
@@ -578,27 +177,19 @@ audio{width:100%;max-width:420px}
  .calendar-grid{gap:3px}
  .calendar-grid span{padding:8px 0;font-size:12px}
 }
-
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
-  scroll-behavior:auto!important;
- }
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 
 <body>
 
-<div class="progress-track">
- <div class="progress-bar" id="progress"></div>
-</div>
+<div class="progress-track"><div class="progress-bar" id="progress"></div></div>
 
 <section class="intro" id="intro">
  <h1>Para mi nubisita 💗</h1>
  <p>He preparado algo especial para ti...</p>
-
  <div class="envelope-wrap">
   <div class="envelope" id="envelope">
    <div class="env-back"></div>
@@ -608,29 +199,20 @@ audio{width:100%;max-width:420px}
    <div class="seal">♥</div>
   </div>
  </div>
-
- <button class="open-btn" id="openBtn" onclick="openLetter()">
-  Abrir mi carta 💌
- </button>
+ <button class="open-btn" id="openBtn" onclick="openLetter()">Abrir mi carta 💌</button>
 </section>
 
 <main class="main-content" id="main">
 <div class="container">
 
 <!-- CARTA PRINCIPAL -->
-
 <section class="section reveal">
  <h2>Ivette 💗</h2>
-
  <div class="letter">
   <p><strong>Mi nubisita:</strong></p>
-
   <p>Mi niña sé que venimos pasando un mal momento y pues sinceramente quería hacerte sonreír un momento con esto jeje te amo corazón te amo demasiado. Espero y te gugutate bapa te amo infinitamente corazón vamos a lograrlo chi? A dar nuestro mayor esfuerzo te amo corazón dejo que sigas viendo mi proes jeje</p>
-
   <p>Mi reina también quería decirte que no sabes cómo disfruto estar contigo siempre compartir cada momento juntos crear cientos de experiencias, reírnos juntos ser felices gracias por quedarte a mi lado a pesar de las dificultades y por ser mi motivo de sonreír a diario ya van casi dos añotes de está spr aventura de love jeje nubi y quisiera que sigamos haciendo más time juntos y reírnos de nuestras nubieses y estar para el otro siempre te amo mi niña😽</p>
-
   <p>Ojalá esta página te saque una sonrisa cada vez que la abras. 💗</p>
-
   <div class="signature">Con mucho cariño, para ti. ♡</div>
  </div>
 </section>
@@ -644,95 +226,67 @@ audio{width:100%;max-width:420px}
 <div class="divider"></div>
 
 <!-- GALERÍA -->
-
 <section class="section reveal" id="galeria">
  <h2>Nuestros recuerdos 📸</h2>
  <p class="section-intro">Pequeños momentos que guardamos con mucho cariño y que siempre merecerán un lugar especial. ♡</p>
-
  <div class="gallery">
-  <div class="photo-frame reveal">
-   <img src="foto1.jpg" alt="Nuestro recuerdo 1" onclick="showPhoto(this.src)">
-   <p>Un recuerdo especial ♡</p>
-  </div>
-  <div class="photo-frame reveal">
-   <img src="foto2.jpg" alt="Nuestro recuerdo 2" onclick="showPhoto(this.src)">
-   <p>Momentos juntos 💗</p>
-  </div>
-  <div class="photo-frame reveal">
-   <img src="foto3.jpg" alt="Nuestro recuerdo 3" onclick="showPhoto(this.src)">
-   <p>Siempre tú y yo ♡</p>
-  </div>
-  <div class="photo-frame reveal">
-   <img src="foto4.jpg" alt="Nuestro recuerdo 4" onclick="showPhoto(this.src)">
-   <p>Más recuerdos por crear 💕</p>
-  </div>
+  <div class="photo-frame reveal"><img src="foto1.jpg" alt="Nuestro recuerdo 1" onclick="showPhoto(this.src)"><p>Un recuerdo especial ♡</p></div>
+  <div class="photo-frame reveal"><img src="foto2.jpg" alt="Nuestro recuerdo 2" onclick="showPhoto(this.src)"><p>Momentos juntos 💗</p></div>
+  <div class="photo-frame reveal"><img src="foto3.jpg" alt="Nuestro recuerdo 3" onclick="showPhoto(this.src)"><p>Siempre tú y yo ♡</p></div>
+  <div class="photo-frame reveal"><img src="foto4.jpg" alt="Nuestro recuerdo 4" onclick="showPhoto(this.src)"><p>Más recuerdos por crear 💕</p></div>
  </div>
 </section>
 
 <div class="divider"></div>
 
 <!-- CARTITAS -->
-
 <section class="section reveal" id="cartitas">
  <h2>Unas cartitas para ti ✉️</h2>
  <p class="section-intro">Hay pequeños mensajes escondidos esperando a que los descubras. Abre cada sobre. 💌</p>
-
  <div class="letters-grid">
-  <button class="mini-envelope" onclick="openNote(0)">
-   <span>💌</span>Primera cartita
-   <small>Un mensajito para ti</small>
-  </button>
-  <button class="mini-envelope" onclick="openNote(1)">
-   <span>💗</span>Segunda cartita
-   <small>Algo que quiero decirte</small>
-  </button>
-  <button class="mini-envelope" onclick="openNote(2)">
-   <span>🌸</span>Tercera cartita
-   <small>Una pequeña sorpresa</small>
-  </button>
+  <button class="mini-envelope" onclick="openNote(0)"><span>💌</span>Primera cartita<small>Un mensajito para ti</small></button>
+  <button class="mini-envelope" onclick="openNote(1)"><span>💗</span>Segunda cartita<small>Algo que quiero decirte</small></button>
+  <button class="mini-envelope" onclick="openNote(2)"><span>🌸</span>Tercera cartita<small>Una pequeña sorpresa</small></button>
  </div>
-
- <div class="message-reveal" id="noteBox">
-  <p id="noteText"></p>
- </div>
+ <div class="message-reveal" id="noteBox"><p id="noteText"></p></div>
 </section>
 
 <div class="divider"></div>
 
 <!-- UNIVERSO -->
-
 <section class="section reveal" id="universo">
  <div class="universe">
-  <span class="moon">🌙</span>
-  <h2>Nuestro pequeño universo</h2>
-  <p id="universeText">Entre tantas personas, momentos y lugares, siempre habrá algo especial en todos esos instantes que compartimos. ✨</p>
-  <p style="margin-top:20px;font-size:25px">✦ · ✧ · ♡ · ✧ · ✦</p>
+  <div class="universe-stars">✦　·　✧　　·　✦　　✧</div>
+  <div class="universe-moon">🌙</div>
+  <div class="universe-planet planet-one">🪐</div>
+  <div class="universe-planet planet-two">✦</div>
+  <div class="universe-content">
+   <span class="universe-label">UN LUGAR SOLO NUESTRO</span>
+   <h2>Nuestro pequeño universo</h2>
+   <p>En un universo tan inmenso, qué bonito coincidir y tener tantos momentos que guardar. ✨</p>
+   <div class="constellation">✧ ─── ♡ ─── ✧</div>
+   <button class="universe-button" onclick="showUniverseMessage()">Descubrir una sorpresa ✨</button>
+   <p id="universeSurprise" class="universe-surprise" hidden>Aquí escribe tu mensaje especial. 💗</p>
+  </div>
  </div>
 </section>
 
 <div class="divider"></div>
 
 <!-- FRASCO -->
-
 <section class="section reveal" id="frasco">
  <h2>Un frasquito de recuerdos 🫙</h2>
  <p class="section-intro">Dentro hay pequeños mensajes. Toca el frasquito para descubrir uno. 💗</p>
-
  <button class="jar" onclick="drawMemory()" aria-label="Abrir el frasco">🫙</button>
-
- <div class="jar-message" id="jarMessage">
-  Aquí hay una sorpresa esperando por ti... ✨
- </div>
+ <div class="jar-message" id="jarMessage">Aquí hay una sorpresa esperando por ti... ✨</div>
 </section>
 
 <div class="divider"></div>
 
 <!-- CALENDARIO -->
-
 <section class="section reveal" id="calendario">
  <h2>Una fecha especial 🗓️</h2>
  <p class="section-intro">Hay fechas que se convierten en recuerdos que queremos conservar.</p>
-
  <div class="calendar">
   <h3>Nuestro comienzo 💗</h3>
   <div class="calendar-grid" id="calendarGrid"></div>
@@ -743,20 +297,31 @@ audio{width:100%;max-width:420px}
 <div class="divider"></div>
 
 <!-- JARDÍN -->
-
 <section class="section reveal" id="jardin">
  <div class="garden">
-  <h2>Un jardín para ti 🌷</h2>
-  <p>Porque los momentos bonitos merecen florecer y seguir creciendo.</p>
-  <div class="garden-flowers">🌷 🌸 🌼 🦋 🌺</div>
-  <p>Que nunca nos falten motivos para sonreír y crear nuevos recuerdos. ♡</p>
+  <span class="garden-butterfly butterfly-one">🦋</span>
+  <span class="garden-butterfly butterfly-two">🦋</span>
+  <div class="garden-heading">
+   <span>✿　❀　✿</span>
+   <h2>Un jardín para ti</h2>
+   <p>Un rinconcito donde florecen nuestros recuerdos. 🌷</p>
+  </div>
+  <div class="garden-sun">☀️</div>
+  <div class="garden-flower-field">
+   <button onclick="showFlowerMessage(0)">🌷</button>
+   <button onclick="showFlowerMessage(1)">🌸</button>
+   <button onclick="showFlowerMessage(2)">🌼</button>
+   <button onclick="showFlowerMessage(3)">🌺</button>
+   <button onclick="showFlowerMessage(4)">🌷</button>
+  </div>
+  <div class="garden-message" id="gardenMessage">Toca una flor para descubrir una sorpresa. ♡</div>
+  <div class="garden-bottom">🌿　🌱　🌿　🌱　🌿</div>
  </div>
 </section>
 
 <div class="divider"></div>
 
 <!-- MÚSICA -->
-
 <section class="section music reveal">
  <h2>Nuestra canción 🎶</h2>
  <p>Una canción para acompañar este momento.</p>
@@ -767,7 +332,6 @@ audio{width:100%;max-width:420px}
 </section>
 
 <!-- FINAL -->
-
 <section class="section final-note reveal" id="final">
  <span class="big-heart">💗</span>
  <h2>Y esto apenas es otro recuerdo...</h2>
@@ -776,15 +340,11 @@ audio{width:100%;max-width:420px}
  <p style="font-size:27px;margin-top:20px">Te amo, mi nubisita. 😽</p>
 </section>
 
-<div class="footer reveal">
- Hecho con mucho cariño para ti. 💗
-</div>
-
+<div class="footer reveal">Hecho con mucho cariño para ti. 💗</div>
 </div>
 </main>
 
 <!-- VISOR DE FOTOGRAFÍAS -->
-
 <div class="lightbox" id="lightbox" onclick="closePhoto()">
  <button class="close-lightbox" onclick="closePhoto()">×</button>
  <img id="largePhoto" src="" alt="Fotografía ampliada">
@@ -793,9 +353,7 @@ audio{width:100%;max-width:420px}
 <button class="top-button" id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-
 /* PERSONALIZA TUS MENSAJES AQUÍ */
-
 const cartitas = [
  "ESCRIBE AQUÍ TU PRIMER MENSAJE 💗",
  "ESCRIBE AQUÍ TU SEGUNDO MENSAJE 🌸",
@@ -811,116 +369,6 @@ const recuerdos = [
  "ESCRIBE AQUÍ OTRO RECUERDO 🦋"
 ];
 
-/* APERTURA */
-
-function openLetter(){
- const envelope=document.getElementById("envelope");
- const intro=document.getElementById("intro");
- const main=document.getElementById("main");
- const button=document.getElementById("openBtn");
-
- button.disabled=true;
- envelope.classList.add("open");
-
- setTimeout(()=>{
-  intro.classList.add("hide");
-
-  setTimeout(()=>{
-   intro.style.display="none";
-   main.classList.add("show");
-   window.scrollTo(0,0);
-   startReveals();
-   createMagic();
-  },750);
- },1200);
-}
-
-/* CONTADOR */
-
-const fechaInicio=new Date(2025,2,18);
-const hoy=new Date();
-
-const diferencia=Math.floor(
- (new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate())-
-  fechaInicio)/(1000*60*60*24)
-);
-
-document.getElementById("days").textContent=
- diferencia>=0?diferencia:"💗";
-
-/* ELEMENTOS AL DESPLAZARSE */
-
-function startReveals(){
- const elements=document.querySelectorAll(".reveal");
-
- if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add("visible");
-     observer.unobserve(entry.target);
-    }
-   });
-  },{threshold:.12});
-
-  elements.forEach(el=>observer.observe(el));
- }else{
-  elements.forEach(el=>el.classList.add("visible"));
- }
-}
-
-/* CARTITAS */
-
-function openNote(index){
- const box=document.getElementById("noteBox");
- const text=document.getElementById("noteText");
-
- text.textContent=cartitas[index];
- box.classList.add("active");
- box.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-
-/* FRASCO DE RECUERDOS */
-
-let lastMemory=-1;
-
-function drawMemory(){
- let index;
-
- if(recuerdos.length===1){
-  index=0;
- }else{
-  do{
-   index=Math.floor(Math.random()*recuerdos.length);
-  }while(index===lastMemory);
- }
-
- lastMemory=index;
-
- document.getElementById("jarMessage").textContent=
- recuerdos[index];
-
-}
-
-/* CALENDARIO DE MARZO DE 2025 */
-
-function buildCalendar(){
- const grid=document.getElementById("calendarGrid");
- const names=["D","L","M","M","J","V","S"];
-
- names.forEach(name=>{
-  const cell=document.createElement("span");
-  cell.className="day-name";
-  cell.textContent=name;
-  grid.appendChild(cell);
- });
-
- // Marzo de 2025 comenzó en sábado.
- for(let i=0;i<6;i++){
-  const empty=document.createElement("span");
-  grid.appendChild(empty);
- }
-
- for(let day=1;day<=31;day++){
-  const cell=document.createElement("span");
-  cell.textCont
+const flowerMessages = [
+ "Escribe aquí tu primer mensajito. 🌷",
+ "Escribe aquí tu segundo mens
