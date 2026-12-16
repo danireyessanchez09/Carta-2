@@ -385,25 +385,34 @@ h2{
 
 /* UNIVERSO */
 
-.universe{
- position:relative;
- overflow:hidden;
- min-height:260px;
- border-radius:23px;
- padding:35px 20px;
- color:#fff0fa;
- background:
- radial-gradient(circle at 20% 30%,#f6d4ee 1px,transparent 2px),
- radial-gradient(circle at 70% 20%,#fff 1px,transparent 2px),
- radial-gradient(circle at 45% 75%,#fff 1px,transparent 2px),
- linear-gradient(145deg,#302344,#65426f,#a56a9a);
- background-size:60px 60px,85px 85px,110px 110px,auto;
- box-shadow:0 12px 30px #59335c33;
-}
 
-.universe .moon{font-size:55px;display:block;margin-bottom:15px}
-.universe h2{color:#fff0fa}
-.universe p{line-height:1.9;max-width:480px;margin:auto}
+<section class="section reveal" id="universo">
+  <div class="universe">
+    <div class="universe-stars">✦　·　✧　　·　✦　　✧</div>
+    <div class="universe-moon">🌙</div>
+    <div class="universe-planet planet-one">🪐</div>
+    <div class="universe-planet planet-two">✦</div>
+
+    <div class="universe-content">
+      <span class="universe-label">UN LUGAR SOLO NUESTRO</span>
+      <h2>Nuestro pequeño universo</h2>
+      <p>
+        En un universo tan inmenso, qué bonito coincidir
+        y tener tantos momentos que guardar. ✨
+      </p>
+
+      <div class="constellation">✧ ─── ♡ ─── ✧</div>
+
+      <button class="universe-button" onclick="showUniverseMessage()">
+        Descubrir una sorpresa ✨
+      </button>
+
+      <p id="universeSurprise" class="universe-surprise" hidden>
+        Aquí escribe tu mensaje especial. 💗
+      </p>
+    </div>
+  </div>
+</section>
 
 /* FRASCO */
 
