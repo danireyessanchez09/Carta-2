@@ -1,131 +1,472 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7c6d9">
-  <title>Para mi nubisita 💗</title>
-  <style>
-    :root { --pink:#f4a9c6; --deep:#a83e70; --cream:#fff8fb; --ink:#65364d; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink);
-      background:linear-gradient(160deg,#fff7fb,#fce1ed 55%,#fff8fb);
-      min-height:100vh; overflow-x:hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8c9dc">
+<title>Para mi nubisita 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #fff0f5;
+    color: #713d56;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.intro {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 20% 20%, #fff 0, transparent 35%),
+      radial-gradient(circle at 80% 75%, #f6c1d8 0, transparent 40%),
+      linear-gradient(135deg, #ffeaf2, #f8c6dc, #fff0f5);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.intro h1 {
+    font-size: clamp(28px, 7vw, 42px);
+    color: #a94e78;
+    margin-bottom: 12px;
+    text-shadow: 0 3px 10px #fff;
+}
+
+.intro p {
+    font-size: 17px;
+    margin-bottom: 38px;
+}
+
+.envelope-wrap {
+    width: min(330px, 88vw);
+    height: 225px;
+    perspective: 1100px;
+    margin: 15px 0 35px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 18px 18px rgba(125, 53, 88, .2));
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f4b9d1, #d986ad);
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.letter-peek {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    left: 6%;
+    bottom: 5%;
+    background: #fffaf5;
+    border-radius: 5px;
+    z-index: 2;
+    transition: transform 1.1s ease;
+}
+
+.letter-peek::before {
+    content: "Para ti, con mucho cariño ♡";
+    display: block;
+    padding-top: 35px;
+    color: #c47a9b;
+    font-size: 17px;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: linear-gradient(145deg, #f8c9dc, #e99fbe);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #fbe0eb, #e9a8c5);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform .9s ease;
+    z-index: 5;
+    backface-visibility: visible;
+}
+
+.seal {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1b5, #d6a448 65%, #a8792d);
+    color: #fff8dc;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: calc(50% - 27px);
+    top: 52%;
+    z-index: 7;
+    box-shadow: 0 4px 12px #9b633d55;
+    transition: opacity .4s ease;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .letter-peek {
+    transform: translateY(-105px);
+}
+
+.open-btn {
+    border: 0;
+    border-radius: 35px;
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #c85f91, #a94476);
+    color: white;
+    font-size: 17px;
+    box-shadow: 0 7px 18px #a9447644;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+
+.open-btn:active {
+    transform: scale(.96);
+}
+
+.intro.hide {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+.main-content {
+    display: none;
+    opacity: 0;
+    animation: appear 1.2s ease forwards;
+    padding: 25px 15px 50px;
+}
+
+.main-content.show {
+    display: block;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+.container {
+    width: min(750px, 100%);
+    margin: auto;
+    text-align: center;
+}
+
+h2 {
+    color: #b14f7d;
+    font-size: 30px;
+    margin: 15px 0 25px;
+}
+
+.letter {
+    background: #fffaf7;
+    border: 1px solid #f1d4df;
+    border-radius: 18px;
+    padding: 27px 22px;
+    text-align: left;
+    line-height: 1.9;
+    font-size: 17px;
+    box-shadow: 0 8px 25px #b65b8214;
+}
+
+.letter p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: right;
+    color: #b14f7d;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.counter {
+    margin: 30px auto;
+    background: #f9dce8;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 450px;
+}
+
+.counter strong {
+    display: block;
+    color: #a94476;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.gallery-title {
+    margin: 40px 0 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.photo-frame {
+    background: white;
+    padding: 10px 10px 25px;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px #67334c22;
+    transform: rotate(-2deg);
+    transition: transform .3s ease;
+}
+
+.photo-frame:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-frame:active {
+    transform: scale(1.03);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.12;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.photo-frame p {
+    margin-top: 12px;
+    color: #a45d7c;
+    font-size: 14px;
+}
+
+.music {
+    background: #fffaf7;
+    border-radius: 16px;
+    padding: 22px 15px;
+    margin: 35px auto;
+    box-shadow: 0 5px 18px #b65b8214;
+}
+
+.music p {
+    margin-bottom: 15px;
+}
+
+audio {
+    width: 100%;
+    max-width: 420px;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #b36b8c;
+    font-size: 15px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d97da5;
+    opacity: .55;
+    pointer-events: none;
+    animation: floatUp 8s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
     }
-    .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
-    .petal { position:absolute; top:-30px; color:#e88db2; opacity:.55; animation:fall linear infinite; }
-    @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
-    main { position:relative; z-index:1; width:min(920px,92%); margin:auto; padding:30px 0 55px; }
-    header { text-align:center; padding:46px 16px 30px; }
-    .eyebrow { letter-spacing:3px; text-transform:uppercase; font:12px Arial,sans-serif; color:#b85c83; }
-    h1 { font-size:clamp(38px,8vw,68px); margin:14px 0 8px; color:#b64f7d; font-weight:normal; }
-    .subtitle { font-size:19px; line-height:1.6; margin:0 auto; max-width:570px; }
-    .heart { font-size:30px; margin-top:18px; }
-    section {
-      background:rgba(255,255,255,.82); border:1px solid #f4c7d9; border-radius:24px;
-      padding:25px; margin:18px 0; box-shadow:0 12px 35px rgba(168,62,112,.08);
+}
+
+@media (max-width: 420px) {
+    .letter {
+        padding: 22px 17px;
+        font-size: 16px;
     }
-    h2 { color:#b64f7d; font-size:28px; font-weight:normal; text-align:center; margin:0 0 18px; }
-    .letter { font-size:18px; line-height:1.85; white-space:pre-line; }
-    .sign { text-align:right; color:#b64f7d; font-style:italic; font-size:20px; margin-top:18px; }
-    .photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .photos img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:16px; background:#f9dce8; }
-    .hint { font:13px Arial,sans-serif; color:#98657b; text-align:center; margin:12px 0 0; }
-    .counter { text-align:center; padding:12px 0 4px; }
-    .days { font-size:clamp(42px,10vw,64px); color:#b64f7d; }
-    .counter p { font-size:17px; }
-    audio { width:100%; margin-top:8px; }
-    footer { text-align:center; color:#a45b7d; padding:24px 8px; font-size:16px; }
-    .tiny { font-size:23px; letter-spacing:8px; }
-    @media(max-width:520px) { section { padding:20px 17px; } .photos { gap:8px; } }
-  </style>
+
+    .gallery {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="petals" aria-hidden="true" id="petals"></div>
-  <main>
-    <header>
-      <div class="eyebrow">Un pequeño rincón hecho para ti</div>
-      <h1>Ivette 💗</h1>
-      <p class="subtitle">Para mi nubisita: porque quería regalarte algo que pudieras visitar cada vez que quieras recordar cuánto te amodoro.</p>
-      <div class="heart">♡ 🌷 ♡</div>
-    </header>
 
-    <section>
-      <h2>Una cartita para ti 💌</h2>
-      <div class="letter">Mi nubisita:
+<section class="intro" id="intro">
+    <h1>Para mi nubisita 💗</h1>
+    <p>He preparado algo especial para ti...</p>
 
-Mi niña sé que venimos pasando un mal momento y pues sinceramente quería hacerte sonreír un momento con esto jeje te amo corazón te amo demasiado. Espero y te gugutate bapa te amo infinitamente corazón vamos a lograrlo chi? A dar nuestro mayor esfuerzo te amo corazón dejo que sigas viendo mi proes jeje
+    <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="letter-peek"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="seal">♥</div>
+        </div>
+    </div>
 
-Mi reina también quería decirte que no sabes cómo disfruto estar contigo siempre compartir cada momento juntos crear cientos de experiencias, reírnos juntos ser felices gracias por quedarte a mi lado a pesar de las dificultades y por ser mi motivo de sonreír a diario ya van casi dos añotes de está spr aventura de love jeje nubi y quisiera que sigamos haciendo más time juntos y reírnos de nuestras nubieses y estar para el otro siempre te amo mi niña😽
+    <button class="open-btn" id="openBtn" onclick="openLetter()">
+        Abrir mi carta 💌
+    </button>
+</section>
 
-Ojalá esta página te saque una sonrisa cada vez que la abras. 💗
+<main class="main-content" id="main">
+<div class="container">
 
-      </div>
-      <div class="sign">Con mucho cariño, para ti. ♡</div>
-    </section>
+    <h2>Ivette 💗</h2>
 
-    <section>
-      <h2>Nuestros recuerdos 📷</h2>
-      <div class="photos">
-        <img src="foto1.jpg" alt="Nuestro recuerdo 1">
-        <img src="foto2.jpg" alt="Nuestro recuerdo 2">
-        <img src="foto3.jpg" alt="Nuestro recuerdo 3">
-        <img src="foto4.jpg" alt="Nuestro recuerdo 4">
-      </div>
-      <p class="hint">Reemplaza foto1.jpg y foto2.jpg por sus fotos favoritas, conservando esos nombres.</p>
-    </section>
+    <section class="letter">
+        <p><strong>Mi nubisita:</strong></p>
 
-    <section>
-      <h2>Una canción para ti 🎶</h2>
-      <p class="subtitle" style="text-align:center">Esta canción es parte de este pequeño regalo.</p>
-      <audio controls preload="none">
-        <source src="musica.mp3" type="audio/mpeg">
-        Tu navegador no puede reproducir este audio.
-      </audio>
-      <p class="hint">Añade un archivo de audio llamado musica.mp3 junto a esta página. La música empieza cuando ella pulse reproducir.</p>
+        <p>Mi niña sé que venimos pasando un mal momento y pues sinceramente quería hacerte sonreír un momento con esto jeje te amo corazón te amo demasiado. Espero y te gugutate bapa te amo infinitamente corazón vamos a lograrlo chi? A dar nuestro mayor esfuerzo te amo corazón dejo que sigas viendo mi proes jeje</p>
+
+        <p>Mi reina también quería decirte que no sabes cómo disfruto estar contigo siempre compartir cada momento juntos crear cientos de experiencias, reírnos juntos ser felices gracias por quedarte a mi lado a pesar de las dificultades y por ser mi motivo de sonreír a diario ya van casi dos añotes de está spr aventura de love jeje nubi y quisiera que sigamos haciendo más time juntos y reírnos de nuestras nubieses y estar para el otro siempre te amo mi niña😽</p>
+
+        <p>Ojalá esta página te saque una sonrisa cada vez que la abras. 💗</p>
+
+        <div class="signature">
+            Con mucho cariño, para ti. ♡
+        </div>
     </section>
 
     <section class="counter">
-      <h2>Desde que comenzó lo nuestro ⏳</h2>
-      <div class="days" id="days">💗</div>
-      <p id="counterText">Cambia la fecha de inicio en el archivo para activar el contador.</p>
+        <p>Todo este tiempo compartiendo momentos juntos 💗</p>
+        <strong id="days">...</strong>
+        <p>días de esta aventura</p>
     </section>
 
-    <footer>
-      Hecho con cariño para mi nubisita.<br>
-      <div class="tiny">♡ 🌸 ♡ 🌷 ♡</div>
-    </footer>
-  </main>
-  <script>
-    // IMPORTANTE: cambia la fecha por la fecha en que comenzaron.
-    // Formato: "AAAA-MM-DD", por ejemplo "2026-05-14".
-    const fechaInicio = "2025-03-18";
-    const daysEl = document.getElementById("days");
-    const textEl = document.getElementById("counterText");
-    function updateCounter() {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaInicio)) return;
-      const start = new Date(fechaInicio + "T00:00:00");
-      if (Number.isNaN(start.getTime()) || start > new Date()) {
-        textEl.textContent = "Pronto podremos contar nuestros días. 💗";
-        return;
-      }
-      const days = Math.floor((new Date() - start) / 86400000);
-      daysEl.textContent = days;
-      textEl.textContent = days === 1 ? "día compartiendo esta historia." : "días compartiendo esta historia.";
-    }
-    updateCounter();
-    const petals = document.getElementById("petals");
-    for (let i = 0; i < 18; i++) {
-      const p = document.createElement("span");
-      p.className = "petal";
-      p.textContent = ["♥","♡","✿"][i % 3];
-      p.style.left = (Math.random() * 100) + "%";
-      p.style.animationDuration = (9 + Math.random() * 12) + "s";
-      p.style.animationDelay = (-Math.random() * 18) + "s";
-      p.style.fontSize = (14 + Math.random() * 14) + "px";
-      petals.appendChild(p);
-    }
-  </script>
+    <h2 class="gallery-title">Nuestros recuerdos 📸</h2>
+
+    <section class="gallery">
+        <div class="photo-frame">
+            <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+            <p>Un recuerdo especial ♡</p>
+        </div>
+
+        <div class="photo-frame">
+            <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+            <p>Momentos juntos 💗</p>
+        </div>
+
+        <div class="photo-frame">
+            <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+            <p>Siempre tú y yo ♡</p>
+        </div>
+
+        <div class="photo-frame">
+            <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+            <p>Más recuerdos por crear 💕</p>
+        </div>
+    </section>
+
+    <section class="music">
+        <h2>Nuestra canción 🎶</h2>
+        <p>Una canción para acompañar este momento.</p>
+        <audio controls preload="none">
+            <source src="musica.mp3" type="audio/mpeg">
+            Tu navegador no puede reproducir este audio.
+        </audio>
+    </section>
+
+    <div class="footer">
+        Hecho con mucho cariño para ti. 💗
+    </div>
+
+</div>
+</main>
+
+<script>
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const intro = document.getElementById("intro");
+    const main = document.getElementById("main");
+    const button = document.getElementById("openBtn");
+
+    button.disabled = true;
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        intro.classList.add("hide");
+
+        setTimeout(() => {
+            intro.style.display = "none";
+            main.classList.add("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 700);
+
+    }, 1100);
+}
+
+const fechaInicio = new Date(2025, 2, 18);
+const hoy = new Date();
+const diferencia = Math.floor(
+    (hoy - fechaInicio) / (1000 * 60 * 60 * 24)
+);
+
+document.getElementById("days").textContent =
+    diferencia >= 0 ? diferencia : "💗";
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = Math.random() > .5 ? "♡" : "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 1300);
+</script>
+
 </body>
 </html>
