@@ -352,8 +352,8 @@ audio{width:100%;max-width:420px}
 
 <button class="top-button" id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+
 <script>
-/* PERSONALIZA TUS MENSAJES AQUÍ */
 const cartitas = [
  "ESCRIBE AQUÍ TU PRIMER MENSAJE 💗",
  "ESCRIBE AQUÍ TU SEGUNDO MENSAJE 🌸",
@@ -371,4 +371,164 @@ const recuerdos = [
 
 const flowerMessages = [
  "Escribe aquí tu primer mensajito. 🌷",
- "Escribe aquí tu segundo mens
+ "Escribe aquí tu segundo mensajito. 🌸",
+ "Escribe aquí tu tercer mensajito. 🌼",
+ "Escribe aquí tu cuarto mensajito. 🌺",
+ "Escribe aquí tu quinto mensajito. 💗"
+];
+
+function openLetter() {
+ const btn = document.getElementById("openBtn");
+ const envelope = document.getElementById("envelope");
+ const intro = document.getElementById("intro");
+ const main = document.getElementById("main");
+
+ if (btn.disabled) return;
+ btn.disabled = true;
+ envelope.classList.add("open");
+
+ setTimeout(() => {
+  intro.classList.add("hide");
+  main.classList.add("show");
+
+  setTimeout(() => {
+   intro.style.display = "none";
+   startReveals();
+   window.scrollTo(0, 0);
+  }, 1000);
+ }, 1100);
+}
+
+function showPhoto(src) {
+ const lightbox = document.getElementById("lightbox");
+ document.getElementById("largePhoto").src = src;
+ lightbox.classList.add("active");
+}
+
+function closePhoto() {
+ document.getElementById("lightbox").classList.remove("active");
+}
+
+function openNote(index) {
+ document.getElementById("noteText").textContent = cartitas[index];
+ document.getElementById("noteBox").classList.add("active");
+}
+
+function drawMemory() {
+ const random = Math.floor(Math.random() * recuerdos.length);
+ document.getElementById("jarMessage").textContent = recuerdos[random];
+}
+
+function showUniverseMessage() {
+ const surprise = document.getElementById("universeSurprise");
+ surprise.hidden = !surprise.hidden;
+}
+
+function showFlowerMessage(index) {
+ document.getElementById("gardenMessage").textContent =
+  flowerMessages[index];
+}
+
+function buildCalendar() {
+ const grid = document.getElementById("calendarGrid");
+ const names = ["D","L","M","M","J","V","S"];
+
+ names.forEach(name => {
+  const cell = document.createElement("span");
+  cell.className = "day-name";
+  cell.textContent = name;
+  grid.appendChild(cell);
+ });
+
+ // Marzo de 2025 comienza en sábado.
+ for (let i = 0; i < 6; i++) {
+  grid.appendChild(document.createElement("span"));
+ }
+
+ for (let day = 1; day <= 31; day++) {
+  const cell = document.createElement("span");
+  cell.textContent = day;
+
+  if (day === 18) {
+   cell.className = "special";
+   cell.textContent = "♡ 18";
+  }
+
+  grid.appendChild(cell);
+ }
+}
+
+function updateCounter() {
+ const start = new Date(2025, 2, 18);
+ const today = new Date();
+ const difference = Math.floor(
+  (today - start) / (1000 * 60 * 60 * 24)
+ );
+
+ document.getElementById("days").textContent =
+  Math.max(0, difference).toLocaleString("es-MX");
+}
+
+function startReveals() {
+ const elements = document.querySelectorAll(".reveal");
+
+ if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+   entries.forEach(entry => {
+    if (entry.isIntersecting) {
+     entry.target.classList.add("visible");
+     observer.unobserve(entry.target);
+    }
+   });
+  }, { threshold: 0.12 });
+
+  elements.forEach(element => observer.observe(element));
+ } else {
+  elements.forEach(element => element.classList.add("visible"));
+ }
+}
+
+function createMagic() {
+ const symbols = ["♡", "✦", "✨", "🌸"];
+
+ for (let i = 0; i < 22; i++) {
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.textContent = symbols[
+   Math.floor(Math.random() * symbols.length)
+  ];
+  particle.style.left = Math.random() * 100 + "vw";
+  particle.style.animationDuration = (7 + Math.random() * 8) + "s";
+  particle.style.fontSize = (12 + Math.random() * 15) + "px";
+  particle.style.animationDelay = (Math.random() * 5) + "s";
+  document.body.appendChild(particle);
+
+  particle.addEventListener("animationend", () => particle.remove());
+ }
+}
+
+function updateScroll() {
+ const scrollable =
+  document.documentElement.scrollHeight - window.innerHeight;
+
+ const progress = scrollable > 0
+  ? (window.scrollY / scrollable) * 100
+  : 0;
+
+ document.getElementById("progress").style.width = progress + "%";
+
+ document.getElementById("topButton").classList.toggle(
+  "visible",
+  window.scrollY > 400
+ );
+}
+
+buildCalendar();
+updateCounter();
+createMagic();
+
+window.addEventListener("scroll", updateScroll);
+window.addEventListener("resize", updateScroll);
+</script>
+</body>
+</html>
