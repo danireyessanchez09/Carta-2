@@ -580,6 +580,24 @@ function updateCounter() {
   Math.max(0, difference).toLocaleString("es-MX");
 }
 
+function updateMagicClock() {
+  const start = new Date(2025, 2, 18);
+  const now = new Date();
+
+  let difference = Math.max(0, now - start);
+
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("clockDays").textContent = days;
+  document.getElementById("clockHours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("clockMinutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("clockSeconds").textContent = String(seconds).padStart(2, "0");
+}
 function startReveals() {
  const elements = document.querySelectorAll(".reveal");
 
