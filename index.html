@@ -180,6 +180,90 @@ audio{width:100%;max-width:420px}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+.magic-clock {
+  position: relative;
+  overflow: hidden;
+  margin: 35px auto;
+  padding: 35px 20px;
+  border-radius: 28px;
+  text-align: center;
+  color: #fff5fc;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff35 1px, transparent 2px),
+    radial-gradient(circle at 80% 30%, #f7c8ff55 1px, transparent 3px),
+    linear-gradient(145deg, #43264f, #765080, #b477a1);
+  box-shadow: 0 12px 35px #75446b35;
+}
+
+.magic-clock::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  font-size: 28px;
+  color: #ffe3fa;
+  animation: clockGlow 3s infinite alternate;
+}
+
+.clock-subtitle {
+  color: #f9d5f0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.magic-clock h2 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.clock-description {
+  max-width: 330px;
+  margin: 0 auto 25px;
+  color: #f5dff1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.clock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.clock-unit {
+  padding: 16px 5px;
+  border: 1px solid #ffffff35;
+  border-radius: 17px;
+  background: #ffffff18;
+  backdrop-filter: blur(8px);
+}
+
+.clock-unit strong {
+  display: block;
+  font-size: clamp(20px, 6vw, 30px);
+  color: #fff;
+  text-shadow: 0 0 12px #ffc9f5;
+}
+
+.clock-unit span {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  color: #f8d9f1;
+}
+
+.clock-footer {
+  margin-top: 25px;
+  color: #ffe1f7;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@keyframes clockGlow {
+  from { opacity: .5; transform: rotate(0deg); }
+  to { opacity: 1; transform: rotate(25deg); }
+}
 </style>
 </head>
 
