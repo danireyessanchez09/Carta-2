@@ -654,6 +654,8 @@ function updateScroll() {
 
 buildCalendar();
 updateCounter();
+updateMagicClock();
+setInterval(updateMagicClock, 1000);
 createMagic();
 
 window.addEventListener("scroll", updateScroll);
